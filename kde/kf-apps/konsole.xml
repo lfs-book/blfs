@@ -6,9 +6,9 @@
 
   <!ENTITY konsole-download-http "https://download.kde.org/stable/release-service/&konsole-version;/src/konsole-&konsole-version;.tar.xz">
   <!ENTITY konsole-download-ftp  " ">
-  <!ENTITY konsole-md5sum        "4b71ab15411e01ba88c94017731221cd">
-  <!ENTITY konsole-size          "1.8 MB">
-  <!ENTITY konsole-buildsize     "78 MB">
+  <!ENTITY konsole-md5sum        "a1a1883b68e828c624a2e0ecd48be9b5">
+  <!ENTITY konsole-size          "1.9 MB">
+  <!ENTITY konsole-buildsize     "81 MB">
   <!ENTITY konsole-time          "0.7 SBU (using parallelism=4)">
 ]>
 
@@ -83,6 +83,11 @@
       <xref linkend="kf6-frameworks"/>
     </para>
 
+    <bridgehead renderas="sect4">Optional</bridgehead>
+    <para role="options">
+      <ulink url="https://www.libssh.org/">libssh</ulink>
+    </para>
+
   </sect2>
 
   <sect2 role="installation">
@@ -114,6 +119,7 @@ cd    build &amp;&amp;
 
 cmake -D CMAKE_INSTALL_PREFIX=$KF6_PREFIX \
       -D CMAKE_BUILD_TYPE=Release         \
+      -D WITH_LIBSSH=OFF                  \
       -D BUILD_TESTING=OFF                \
       -W no-author .. &amp;&amp;
 make</userinput></screen>
@@ -128,6 +134,17 @@ make</userinput></screen>
 
 <screen role="root"><userinput>make install</userinput></screen>
 
+  </sect2>
+
+  <sect2 role="commands">
+    <title>Command Explanations</title>
+
+    <para>
+      <option>-D WITH_LIBSSH=OFF</option>: This switch disables the use of libssh, 
+      which is not in BLFS. If libssh is installed, omit this switch to allow 
+      Konsole to resolve host aliases defined in ~/.ssh/config when displaying 
+      remote tab titles and creating bookmarks.
+    </para>
   </sect2>
 
   <sect2 role="content">
