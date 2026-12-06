@@ -151,6 +151,7 @@ useradd -c "Dovecot login user" -d /dev/null -u 43 \
 <screen revision="sysv"><userinput>./configure --prefix=/usr                          \
             --sysconfdir=/etc                      \
             --localstatedir=/var                   \
+            --without-lua                          \
             --with-systemd=no                      \
             --docdir=/usr/share/doc/dovecot-&dovecot-version;  \
             --disable-static                       \
@@ -160,6 +161,7 @@ make</userinput></screen>
 <screen revision="systemd"><userinput>./configure --prefix=/usr                          \
             --sysconfdir=/etc                      \
             --localstatedir=/var                   \
+            --without-lua                          \
             --docdir=/usr/share/doc/dovecot-&dovecot-version;  \
             --disable-static                       \
             CXX="g++ -std=gnu++17"                 &amp;&amp;
@@ -192,6 +194,13 @@ make</userinput></screen>
     </para>
 
     <para>
+      <parameter>--without-lua</parameter>: prevents a failure if
+      <xref linkend='lua'/> is installed, because this version of
+      <application>dovecot</application> is only compatible with lua-5.4
+      or lower.
+    </para>
+
+    <para>
       <option>--with-ldap</option>: This switch enables
       <application>OpenLDAP</application> authentication support.
     </para>
@@ -209,12 +218,6 @@ make</userinput></screen>
     <para>
       <option>--with-sqlite</option>: This switch enables
       <application>SQLite</application> database support.
-    </para>
-
-    <para>
-      <option>--with-lua=no</option>: This switch enables
-      <application>Lua</application> plugin support. This includes
-      a mail and push notification plugin.
     </para>
 
   </sect2>
