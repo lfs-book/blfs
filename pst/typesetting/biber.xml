@@ -14,14 +14,14 @@
   <!ENTITY biber-download-http "https://github.com/plk/biber/archive/v&biber-version;/biber-&biber-version;.tar.gz"> -->
   <!ENTITY biber-download-http "https://github.com/plk/biber/archive/refs/tags/v&biber-version;/biber-&biber-version;.tar.gz">
   <!ENTITY biber-download-ftp  " ">
-  <!ENTITY biber-md5sum        "a14ce888c04ab4047ff46490f8e00faf">
+  <!ENTITY biber-md5sum        "c54b23a7c9a6b8913f84fc3a20a1a6d8">
   <!ENTITY biber-size          "1.6 MB">
   <!-- Buildsize includes the installed biblatex, except that what matters is
     the difference from the files shipped by texlive, so usually the addition is
     minimal. Copy full texmf to somewhere for working, measure with du -shm,
     then install biblatex over the top of it and remeasure.
     For 3.16, texmf grew by 3MB -->
-  <!ENTITY biber-buildsize     "14 MB (installs 1.2MB of perl modules)"> <!-- only include biblatex size if texmf grows -->
+  <!ENTITY biber-buildsize     "16 MB (installs 1.3MB of perl modules)"> <!-- only include biblatex size if texmf grows -->
   <!ENTITY biber-time          "0.4 SBU including tests">
 
   <!-- FIXME - ok to comment biblatex when version for a new year matches
@@ -31,11 +31,11 @@
  
   <!ENTITY biblatex-download-http   "https://sourceforge.net/projects/biblatex/files/biblatex-&biblatex-version;/biblatex-&biblatex-version;.tds.tgz">
   <!ENTITY biblatex-download-ftp    "">
-  <!ENTITY biblatex-md5sum          "6c4117fd06e12854495a3777523d5372">
+  <!ENTITY biblatex-md5sum          "0fd0e8ddf8d0743212e2d7fd34d44380">
   <!ENTITY biblatex-size            "19 MB">
   <!-- this usually overwrites files in texmf-dist¸use du -sm to measure
       before and after - 'buildsize' might easily be unchanged, or add to biber above -->
-  <!-- Unchanged for 3.20, it overwrote everything from 3.19 and rounded to same size -->
+  <!-- Unchanged for 3.23, it overwrote everything from 3.21 and rounded to same size -->
 ]>
 
 <sect1 id="biber" xreflabel="biber-&biber-version;">
@@ -132,12 +132,12 @@
 
     </note>
 
-    <!-- TexLive 2024 shipped biblatex-3.19.  Uncomment if a newer
+    <!-- TexLive 2026 shipped biblatex-3.21.  Uncomment if a newer
          biber requires a newer biblatex.  -->
 
   <!-- FIXME - ok to comment biblatex when version for a new year matches
     what is in texmf-dist. For new version, reinstate to avoid runtime error.-->
-    <!--
+
     <bridgehead renderas="sect3">Required Additional Download</bridgehead>
 
     <itemizedlist spacing="compact">
@@ -157,7 +157,6 @@
         </para>
       </listitem>
     </itemizedlist>
-    -->
 
     <bridgehead renderas="sect3">Biber Dependencies</bridgehead>
 
@@ -216,12 +215,14 @@
       <xref linkend="perl-xml-libxml-simple"/>,
       <xref linkend="perl-xml-libxslt"/>, and
       <xref linkend="perl-xml-writer"/>
+    </para>
+
+    <bridgehead renderas="sect4">Recommended (to install biblatex)</bridgehead>
+    <para role="recommended">
       <!-- untarring biblatex requires that the texmf directories already exist -->
-      <!--
       <xref linkend="texlive"/>
       (or <xref linkend="tl-installer"/>, but for that you can use
        <command>tlmgr update</command>)
-      -->
     </para>
 
     <bridgehead renderas="sect4">Recommended (required for the test suite)</bridgehead>
@@ -272,7 +273,7 @@
     <para>
       Now, as the <systemitem class="username">root</systemitem> user:
     </para>
-<!--
+    <!--
 <screen role="root"><userinput>tar -xf ../biblatex-&biblatex-version;.tds.tgz -C /opt/texlive/&texlive-year;/texmf-dist &amp;&amp;
 texhash &amp;&amp;
 -->
@@ -280,17 +281,18 @@ texhash &amp;&amp;
 <!-- Editor note: As for any ./Build type perl module, use destdir=
      after the command for DESTDIR. -->
 
-<!--<para>
+    <para>
       The corresponding version of <application>biblatex</application> is
       a separate project.  The tarball is pre-packaged for untarring
       into the <filename class="directory">texmf-dist</filename>
       directory. Install it as the &root; user:
     </para>
 
-<screen role="root"><userinput>tar -C $TEXLIVE_PREFIX/texmf-dist -xf ../biblatex-&biblatex-version;.tds.tgz</userinput></screen>-->
+<screen role="root"><userinput>tar -C $TEXLIVE_PREFIX/texmf-dist -xf ../biblatex-&biblatex-version;.tds.tgz &amp;&amp;
+texhash</userinput></screen>
 
   </sect2>
-<!--
+
   <sect2 role="commands">
     <title>Command Explanations</title>
 
@@ -307,7 +309,7 @@ texhash &amp;&amp;
     </para>
 
   </sect2>
--->
+
   <sect2 role="content">
     <title>Contents</title>
 
