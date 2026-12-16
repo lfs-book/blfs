@@ -4,11 +4,11 @@
   <!ENTITY % general-entities SYSTEM "../../general.ent">
   %general-entities;
 
-  <!ENTITY xfwm4-download-http "https://archive.xfce.org/src/xfce/xfwm4/&xfce4-version;/xfwm4-&xfwm4-version;.tar.bz2">
+  <!ENTITY xfwm4-download-http "https://archive.xfce.org/src/xfce/xfwm4/&xfce4-version;/xfwm4-&xfwm4-version;.tar.xz">
   <!ENTITY xfwm4-download-ftp  " ">
-  <!ENTITY xfwm4-md5sum        "e74cfb30b6e9ebf9cbaac0827dd534e3">
-  <!ENTITY xfwm4-size          "1.4 MB">
-  <!ENTITY xfwm4-buildsize     "26 MB">
+  <!ENTITY xfwm4-md5sum        "93dac041f92f12551f4a1b2f194b6b47">
+  <!ENTITY xfwm4-size          "508 KB">
+  <!ENTITY xfwm4-buildsize     "24 MB">
   <!ENTITY xfwm4-time          "0.2 SBU">
 ]>
 
@@ -92,8 +92,14 @@
       commands:
     </para>
 
-<screen><userinput>./configure --prefix=/usr &amp;&amp;
-make</userinput></screen>
+<screen><userinput>mkdir build &amp;&amp;
+cd    build &amp;&amp;
+
+meson setup ..        \
+  --prefix=/usr       \
+  --buildtype=release &amp;&amp;
+
+ninja</userinput></screen>
 
     <para>
       This package does not come with a test suite.
@@ -103,7 +109,7 @@ make</userinput></screen>
       Now, as the <systemitem class="username">root</systemitem> user:
     </para>
 
-<screen role="root"><userinput>make install</userinput></screen>
+<screen role="root"><userinput>ninja install</userinput></screen>
 
   </sect2>
 <!--
