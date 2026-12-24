@@ -8,9 +8,9 @@
 
   <!ENTITY git-download-http "&git-root;/git-&git-version;.tar.xz">
   <!ENTITY git-download-ftp  " ">
-  <!ENTITY git-md5sum        "d2df0c50f3efa05e578ef0fe0bc198b9">
+  <!ENTITY git-md5sum        "fcfbef4fb073e7ceab33e8765e17685d">
 
-  <!ENTITY git-size          "8.2 MB">
+  <!ENTITY git-size          "8.4 MB">
   <!-- but people keep forgetting that an install not only needs the net build
        space, it also needs the install space (or DESTDIR) -->
   <!ENTITY git-buildsize     "629 MB (with tests and downloaded documentation; add 22 MB for building docs)">
@@ -193,15 +193,11 @@ make</userinput></screen>
 
     <para>
       The test suite can be run in parallel mode. To run the test suite, issue:
-      <command>GIT_UNZIP=nonexist QUOTING_STYLE=literal make test -k</command>.
+      <command>GIT_UNZIP=nonexist make test -k</command>.
       The <envar>GIT_UNZIP</envar> setting prevents the test suite from
       using <command>unzip</command>, we need it because in BLFS
       <command>unzip</command> is a symlink to <command>bsdunzip</command>
       which does not satisfy the assumption of some tests cases.
-      The <envar>QUOTING_STYLE</envar> setting prevents a test failure
-      with Coreutils 9.12. <!-- No "or later" here: see
-      https://github.com/coreutils/coreutils/issues/355, remove this
-      workaround when we update coreutils to 9.13.  -->
       If any test case fails, the list of failed tests can be shown via
       <command>make -C t aggregate-results</command>.
     </para>
