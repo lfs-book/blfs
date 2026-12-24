@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sect1 PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+   "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" [
+  <!ENTITY % general-entities SYSTEM "../../general.ent">
+  %general-entities;
+
+  <!ENTITY glfw-download-http "https://github.com/glfw/glfw/archive/&glfw-version;/glfw-&glfw-version;.tar.gz">
+  <!ENTITY glfw-download-ftp  " ">
+  <!ENTITY glfw-md5sum        "f76a94bfe5602921913007fe12d38472">
+  <!ENTITY glfw-size          "893 KB">
+  <!ENTITY glfw-buildsize     "14 MB">
+  <!ENTITY glfw-time          "less than 0.1 SBU">
+]>
+
+<sect1 id="glfw" xreflabel="glfw-&glfw-version;">
+  <?dbhtml filename="glfw.html"?>
+
+
+  <title>GLFW-&glfw-version;</title>
+
+  <indexterm zone="glfw">
+    <primary sortas="a-glfw">glfw</primary>
+  </indexterm>
+
+  <sect2 role="package">
+    <title>Introduction to GLFW</title>
+
+    <para>
+      <application>GLFW</application> is an Open Source, multi-platform
+      library for OpenGL, OpenGL ES and Vulkan development on the desktop.
+      It provides a simple API for creating windows, contexts and surfaces,
+      receiving input and events.
+    </para>
+
+    &lfs131_checked;
+
+    <bridgehead renderas="sect3">Package Information</bridgehead>
+    <itemizedlist spacing="compact">
+      <listitem>
+        <para>
+          Download (HTTP): <ulink url="&glfw-download-http;"/>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          Download (FTP): <ulink url="&glfw-download-ftp;"/>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          Download MD5 sum: &glfw-md5sum;
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          Download size: &glfw-size;
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          Estimated disk space required: &glfw-buildsize;
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          Estimated build time: &glfw-time;
+        </para>
+      </listitem>
+    </itemizedlist>
+
+    <bridgehead renderas="sect3">GLFW Dependencies</bridgehead>
+
+    <bridgehead renderas="sect4">Required</bridgehead>
+    <para role="required">
+      <xref linkend="cmake"/>,
+      <xref linkend="libxkbcommon"/>,
+      and at least one of <xref linkend="wayland-protocols"/>
+      or <xref linkend="xorg7-lib"/>
+    </para>
+
+    <bridgehead renderas="sect4">Optional</bridgehead>
+    <para role="optional">
+      <xref linkend="doxygen"/>
+    </para>
+
+  </sect2>
+
+  <sect2 role="installation">
+    <title>Installation of GLFW</title>
+
+    <para>
+      Install <application>GLFW</application> by running the following
+      commands:
+    </para>
+
+<screen><userinput>mkdir build &amp;&amp;
+cd    build &amp;&amp;
+
+cmake -D CMAKE_INSTALL_PREFIX=/usr                      \
+      -D CMAKE_INSTALL_DOCDIR=/usr/share/doc/glfw-&glfw-version; \
+      -D CMAKE_BUILD_TYPE=release                       \
+      -D BUILD_SHARED_LIBS=ON                           \
+      -D GLFW_BUILD_EXAMPLES=OFF                        \
+      -D GLFW_BUILD_TESTS=OFF                           \
+      -W no-author -G Ninja ..                          &amp;&amp;
+ninja</userinput></screen>
+
+    <para>
+      Tests can be built by passing
+      <parameter>-D GLFW_BUILD_TESTS=ON</parameter> to cmake, but they need
+      to be run one by one from the directory
+      <filename class='directory'>tests</filename>, in a graphical
+      environment. Each test has to be killed with <userinput>^C</userinput>.
+    </para>
+
+    <para>
+      Now, as the <systemitem class="username">root</systemitem> user:
+    </para>
+
+<screen role="root"><userinput>ninja install</userinput></screen>
+
+  </sect2>
+
+  <sect2 role="commands">
+    <title>Command Explanations</title>
+
+    <para>
+      <parameter>-D CMAKE_BUILD_TYPE=Release</parameter>: Specify a buildtype
+      suitable for stable releases of the package, as the default may
+      produce unoptimized binaries.
+    </para>
+
+    <para>
+      <parameter>-D BUILD_SHARED_LIBS=ON</parameter>: Produce
+      <filename class='libraryfile'>libglfw</filename> as a
+      shared library, and prevents generating a static library.
+    </para>
+
+    <para>
+      <parameter>-D GLFW_BUILD_EXAMPLES=OFF</parameter>: This switch disables
+      building and installing the example programs.
+    </para>
+
+    <para>
+      <parameter>-D GLFW_BUILD_TESTS=OFF</parameter>: This switch disables
+      building and installing the test programs.
+    </para>
+
+  </sect2>
+
+  <sect2 role="content">
+    <title>Contents</title>
+
+    <segmentedlist>
+      <segtitle>Installed Programs</segtitle>
+      <segtitle>Installed Library</segtitle>
+      <segtitle>Installed Directories</segtitle>
+
+      <seglistitem>
+        <seg>
+          None
+        </seg>
+        <seg>
+          libglfw.so
+        </seg>
+        <seg>
+          /usr/include/GLFW,
+          /usr/lib/cmake/glfw3, and
+          /usr/share/doc/glfw-&glfw-version;
+        </seg>
+      </seglistitem>
+    </segmentedlist>
+
+    <variablelist>
+      <bridgehead renderas="sect3">Short Descriptions</bridgehead>
+      <?dbfo list-presentation="list"?>
+      <?dbhtml list-presentation="table"?>
+
+      <varlistentry id="libglfw">
+        <term><filename class="libraryfile">libglfw.so</filename></term>
+        <listitem>
+          <para>
+            contains the GLFW API functions
+          </para>
+          <indexterm zone="glfw libglfw">
+            <primary sortas="c-libglfw">libglfw.so</primary>
+          </indexterm>
+        </listitem>
+      </varlistentry>
+
+    </variablelist>
+
+  </sect2>
+
+</sect1>
