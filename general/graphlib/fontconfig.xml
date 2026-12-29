@@ -7,10 +7,10 @@
   <!ENTITY fontconfig-download-http
            "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/&fontconfig-version;/fontconfig-&fontconfig-version;.tar.xz">
   <!ENTITY fontconfig-download-ftp  " ">
-  <!ENTITY fontconfig-md5sum        "cba860d64dd6a8c07f9480065f45aed6">
-  <!ENTITY fontconfig-size          "1.2 MB">
-  <!ENTITY fontconfig-buildsize     "27 MB (with tests)">
-  <!ENTITY fontconfig-time          "0.3 SBU (with tests)">
+  <!ENTITY fontconfig-md5sum        "dc58ff59a1b4a077c5260e0967d06134">
+  <!ENTITY fontconfig-size          "892 KB">
+  <!ENTITY fontconfig-buildsize     "31 MB (add 225 MB for tests)">
+  <!ENTITY fontconfig-time          "0.3 SBU (add 0.5 SBU for tests)">
 ]>
 
 <sect1 id="fontconfig" xreflabel="Fontconfig-&fontconfig-version;">
@@ -88,11 +88,11 @@
     <bridgehead renderas="sect4">Optional</bridgehead>
     <para role="optional">
       <xref linkend="bubblewrap"/> (used by some tests),
-      <xref linkend="curl"/> and <xref linkend="libarchive"/>
-      (both used by some tests for downloading and extracting test files),
-      <xref linkend="json-c"/>,
-      <xref linkend="docbook-utils"/> and
-      <xref linkend="libxml2"/>,
+      <xref linkend="json-c"/> (used by one test),
+      <xref linkend="pytest"/> (for some tests),
+      <xref linkend="docbook-utils"/>,
+      <xref linkend="libxml2"/> (as an alternative to
+      <application>Expat</application>), and
       <xref linkend="texlive"/> (or <xref linkend="tl-installer"/>)
     </para>
 
@@ -101,8 +101,8 @@
     <note>
       <para>
         If you have <application>DocBook Utils</application> installed and
-        you remove the <parameter>--disable-docs</parameter> parameter from
-        the <command>configure</command> command below, you must also have
+        you remove the <parameter>-D doc=disabled</parameter> parameter from
+        the <command>meson setup</command> command below, you must also have
         <xref linkend="perl-sgmlspm"/> and <xref linkend="texlive"/> installed,
         or the <application>Fontconfig</application> build will fail.
       </para>
@@ -125,39 +125,55 @@
       commands:
     </para>
 
-<screen><userinput>./configure --prefix=/usr        \
-            --sysconfdir=/etc    \
-            --localstatedir=/var \
-            --disable-docs       \
-            --docdir=/usr/share/doc/fontconfig-&fontconfig-version; &amp;&amp;
-make</userinput></screen>
+<screen><userinput>mkdir build &amp;&amp;
+cd    build &amp;&amp;
+
+meson setup --prefix=/usr       \
+            --buildtype=release \
+            -D doc=disabled     \
+            .. &amp;&amp;
+ninja</userinput></screen>
 
     <para>
-      To test the results, issue: <command>make check</command>.  One test
-      is known to fail if the kernel does not support user namespaces.  Some
-      tests will download some font files via Internet.
+      The test suite needs the <application>pytest-tap</application>
+      module, which is not in BLFS. Without it the
+      <filename>pytest</filename> test fails. To install the module in
+      a location used only for the tests, run:
+    </para>
+
+<screen remap="test"><userinput>pip3 install --target=pytap --no-deps pytest-tap tap.py</userinput></screen>
+
+    <para>
+      To test the results, issue:
+      <command>PYTHONPATH=$PWD/pytap ninja test</command>.
+      One test is known to fail if the kernel does not support user
+      namespaces. Some tests download font files from the Internet.
+      If you do not want that, add
+      <parameter>-D tests-external-fonts=disabled</parameter> to the
+      <command>meson setup</command> command above, and the tests that
+      need those fonts will be skipped.
     </para>
 
     <para>
       Now, as the <systemitem class="username">root</systemitem> user:
     </para>
 
-<screen role="root"><userinput>make install</userinput></screen>
+<screen role="root"><userinput>ninja install</userinput></screen>
 
     <para>
-      If you did not remove the <parameter>--disable-docs</parameter>
-      parameter from the <command>configure</command> command, you can install
-      the pre-generated documentation by using the following commands as the
-      <systemitem class="username">root</systemitem> user:
+      If you did not remove the <parameter>-D doc=disabled</parameter>
+      parameter from the <command>meson setup</command> command, you can
+      install the pre-generated documentation by using the following commands
+      as the <systemitem class="username">root</systemitem> user:
     </para>
 
 <screen role="root"><userinput>install -v -dm755 \
         /usr/share/{man/man{1,3,5},doc/fontconfig-&fontconfig-version;} &amp;&amp;
-install -v -m644 fc-*/*.1         /usr/share/man/man1 &amp;&amp;
-install -v -m644 doc/*.3          /usr/share/man/man3 &amp;&amp;
-install -v -m644 doc/fonts-conf.5 /usr/share/man/man5 &amp;&amp;
-install -v -m644 doc/*.{pdf,sgml,txt,html} \
-                                  /usr/share/doc/fontconfig-&fontconfig-version;</userinput></screen>
+install -v -m644 ../doc/fc-*.1        /usr/share/man/man1 &amp;&amp;
+install -v -m644 ../doc/*.3           /usr/share/man/man3 &amp;&amp;
+install -v -m644 ../doc/fonts-conf.5  /usr/share/man/man5 &amp;&amp;
+install -v -m644 ../doc/*.{pdf,sgml,txt,html} \
+                                      /usr/share/doc/fontconfig-&fontconfig-version;</userinput></screen>
 
   </sect2>
 
@@ -165,9 +181,17 @@ install -v -m644 doc/*.{pdf,sgml,txt,html} \
     <title>Command Explanations</title>
 
     <para>
-      <parameter>--disable-docs</parameter>: This switch avoids building the
+      <parameter>-D doc=disabled</parameter>: This switch avoids building the
       documentation (the release tarball includes pre-generated
-      documentation).
+      documentation). Without it, the man pages and HTML documentation are
+      installed only if <application>DocBook Utils</application> is
+      present.
+    </para>
+
+    <para>
+      <parameter>-D tests-external-fonts=disabled</parameter>: This switch
+      keeps the test suite from downloading font files from the Internet.
+      Tests that need those fonts are skipped.
     </para>
 
   </sect2>
@@ -226,13 +250,16 @@ install -v -m644 doc/*.{pdf,sgml,txt,html} \
             ~/.local/share/fonts
           </para>
         </listitem>
-        <listitem>
-          <para>
-            ~/.fonts <emphasis>(this is now deprecated, but for the moment
-            it still works)</emphasis>
-          </para>
-        </listitem>
       </itemizedlist>
+
+      <note>
+        <para>
+          As of version 2.19, the legacy <filename
+          class="directory">~/.fonts</filename> directory is no longer
+          searched by default. Move any fonts stored there to <filename
+          class="directory">~/.local/share/fonts</filename>.
+        </para>
+      </note>
 
       <para>
         <application>Fontconfig</application> also ships many example
@@ -247,10 +274,6 @@ install -v -m644 doc/*.{pdf,sgml,txt,html} \
 
       <indexterm zone="fontconfig fontconfig-config">
         <primary sortas="e-usr-share-fonts">/usr/share/fonts</primary>
-      </indexterm>
-
-      <indexterm zone="fontconfig fontconfig-config">
-        <primary sortas="e-AA.fonts">~/.fonts</primary>
       </indexterm>
 
       <para>
@@ -273,8 +296,8 @@ install -v -m644 doc/*.{pdf,sgml,txt,html} \
 
       <seglistitem>
         <seg>
-          fc-cache, fc-cat, fc-conflist, fc-list, fc-match, fc-pattern,
-          fc-query, fc-scan, and fc-validate
+          fc-cache, fc-cat, fc-conflist, fc-genconf, fc-list, fc-match,
+          fc-pattern, fc-query, fc-scan, and fc-validate
         </seg>
         <seg>
           libfontconfig.so
@@ -327,6 +350,18 @@ install -v -m644 doc/*.{pdf,sgml,txt,html} \
           </para>
           <indexterm zone="fontconfig fc-conflist">
             <primary sortas="b-fc-conflist">fc-conflist</primary>
+          </indexterm>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry id="fc-genconf">
+        <term><command>fc-genconf</command></term>
+        <listitem>
+          <para>
+            generates a configuration file in XML format
+          </para>
+          <indexterm zone="fontconfig fc-genconf">
+            <primary sortas="b-fc-genconf">fc-genconf</primary>
           </indexterm>
         </listitem>
       </varlistentry>
