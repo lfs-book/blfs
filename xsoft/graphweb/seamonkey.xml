@@ -6,10 +6,10 @@
 
   <!ENTITY seamonkey-download-http "https://archive.seamonkey-project.org/releases/&seamonkey-version;/source/seamonkey-&seamonkey-version;.source.tar.xz">
   <!ENTITY seamonkey-download-ftp  " ">
-  <!ENTITY seamonkey-md5sum        "1f7bc1087b815cafb85e34ef65505a57">
-  <!ENTITY seamonkey-size          "236 MB">
-  <!ENTITY seamonkey-buildsize     "3.0 GB (140 MB installed)">
-  <!ENTITY seamonkey-time          "5.1 SBU (with parallelism=8)">
+  <!ENTITY seamonkey-md5sum        "38d43506cf1eb5f008a4212011d900de">
+  <!ENTITY seamonkey-size          "240 MB">
+  <!ENTITY seamonkey-buildsize     "3.1 GB (143 MB installed)">
+  <!ENTITY seamonkey-time          "4.2 SBU (with parallelism=8)">
 ]>
 
 <sect1 id="seamonkey" xreflabel="seamonkey-&seamonkey-version;">
@@ -86,15 +86,6 @@
           <ulink url="&patch-root;/seamonkey-&seamonkey-version;-clang_23_rust_1_98-1.patch"/>
         </para>
       </listitem>
-<!--
-      <listitem>
-        <para>
-          Recommended patch (required for building with system ICU-75 or
-          newer):
-          <ulink url="&patch-root;/seamonkey-&seamonkey-version;-cxx17-1.patch"/>
-        </para>
-      </listitem>
--->
     </itemizedlist>
 
     <note>
@@ -166,7 +157,8 @@
     </para>
 
 <screen><?dbfo keep-together="auto"?><userinput>cat &gt; mozconfig &lt;&lt; "EOF"
-<literal># If you have a multicore machine, all cores will be used
+<literal># If you have a multicore machine, all cores will be used by default
+#mk_add_options MOZ_MAKE_FLAGS="-j8"
 
 # If you have not installed DBus-Glib uncomment this line:
 #ac_add_options --disable-dbus
@@ -312,8 +304,12 @@ PATH=$PATH_PY311 AUTOCONF=true MACH_USE_SYSTEM_PYTHON=1 ./mach build</userinput>
       </para>
     </note>
 
-<screen role="root"><userinput>PATH=$PATH_PY311 MACH_USE_SYSTEM_PYTHON=1 ./mach install &amp;&amp;
-chown -R 0:0 /usr/lib/seamonkey                          &amp;&amp;
+<screen role="root"><userinput>MACH_USE_SYSTEM_PYTHON=1                     \
+MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none \
+MOZBUILD_STATE_PATH=$PWD/mozbuild            \
+PATH=/opt/python3.11/bin:$PATH               \
+./mach install                               amp;&amp;
+chown -R 0:0 /usr/lib/seamonkey              &amp;&amp;
 
 cp -v $(find -name seamonkey.1 | head -n1) /usr/share/man/man1</userinput></screen>
 
