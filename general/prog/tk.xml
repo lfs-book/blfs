@@ -6,13 +6,13 @@
 
   <!ENTITY tk-download-http "&sourceforge-dl;/tcl/tk&tk-version;-src.tar.gz">
   <!ENTITY tk-download-ftp  " ">
-  <!ENTITY tk-md5sum        "63a13111a136118ec72faee1228143e6">
-  <!ENTITY tk-size          "4.4 MB">
-  <!ENTITY tk-buildsize     "32 MB">
-  <!ENTITY tk-time          "0.3 SBU (add 5.6 SBU for tests)">
+  <!ENTITY tk-md5sum        "eec8f0a5156c9521713bcfb6a5e0c602">
+  <!ENTITY tk-size          "4.5 MB">
+  <!ENTITY tk-buildsize     "26 MB">
+  <!ENTITY tk-time          "0.3 SBU (add 2.4 SBU for tests)">
 
   <!-- Ensure this is updated when Tk moves from the 8.6.x branch -->
-  <!ENTITY tk-ver           "8.6">
+  <!ENTITY tk-ver           "9.0">
 ]>
 
 <sect1 id="tk" xreflabel="Tk-&tk-version;">
@@ -73,7 +73,6 @@
 
     <bridgehead renderas="sect4">Required</bridgehead>
     <para role="required">
-      <!-- <xref linkend="tcl"/> and -->
       <xref linkend="xorg7-lib"/>
     </para>
 
@@ -134,6 +133,16 @@ sed -e "s@^\(TK_SRC_DIR='\).*@\1/usr/include'@" \
       that they are on a 1920x1080 display, and mine is 2560x1440. This results
       in them opening up in different areas of the screen than they expect. The
       bulk majority of tests passed though and I checked the individual tests.
+
+      tk9.0.5 - bdubbs 12/31/2026
+      all.tcl:        Total   70617   Passed  63062   Skipped 7555    Failed  0
+      all.tcl:        Total   607     Passed  590     Skipped 17      Failed  0
+      Output does include several failures like:
+      ==== button-14.2 Alt-space does not invoke the button [1692755] FAILED
+      ==== tk-6.5 tk inactive FAILED
+      ==== unixWm-51.7 TkWmRestackToplevel procedure, other window isn't mapped FAILED
+      Some failues are probably due to running tests over ssh and having a high
+      resolution monitor.
       -->
     </para>
 
@@ -143,8 +152,7 @@ sed -e "s@^\(TK_SRC_DIR='\).*@\1/usr/include'@" \
 
 <screen role="root"><userinput>make install                      &amp;&amp;
 make install-private-headers      &amp;&amp;
-ln -v -sf wish&tk-ver; /usr/bin/wish   &amp;&amp;
-chmod -v 755 /usr/lib/libtk&tk-ver;.so</userinput></screen>
+ln -v -sf wish&tk-ver; /usr/bin/wish</userinput></screen>
 
   </sect2>
 
@@ -194,7 +202,7 @@ chmod -v 755 /usr/lib/libtk&tk-ver;.so</userinput></screen>
           wish and wish&tk-ver;
         </seg>
         <seg>
-          libtk&tk-ver;.so and libtkstub&tk-ver;.a
+          libtcl9tk&tk-ver;.so 
         </seg>
         <seg>
           /usr/lib/tk&tk-ver;
@@ -219,7 +227,7 @@ chmod -v 755 /usr/lib/libtk&tk-ver;.so</userinput></screen>
         </listitem>
       </varlistentry>
 
-      <varlistentry id="wish-eight">
+      <varlistentry id="wish-nine">
         <term><command>wish&tk-ver;</command></term>
         <listitem>
           <para>
@@ -227,21 +235,21 @@ chmod -v 755 /usr/lib/libtk&tk-ver;.so</userinput></screen>
             <application>Tk</application> toolkit that creates a main window and
             then processes <application>Tcl</application> commands
           </para>
-          <indexterm zone="tk wish-eight">
+          <indexterm zone="tk wish-nine">
             <primary sortas="b-wish&tk-ver;">wish&tk-ver;</primary>
           </indexterm>
         </listitem>
       </varlistentry>
 
       <varlistentry id="libtk">
-        <term><filename class="libraryfile">libtk&tk-ver;.so</filename></term>
+        <term><filename class="libraryfile">libtcl9tk&tk-ver;.so</filename></term>
         <listitem>
           <para>
             contains the API functions required
             by <application>Tk</application>
           </para>
           <indexterm zone="tk libtk">
-            <primary sortas="c-libtk">libtk&tk-ver;.so</primary>
+            <primary sortas="c-libtk">libtcl9tk&tk-ver;.so</primary>
           </indexterm>
         </listitem>
       </varlistentry>
